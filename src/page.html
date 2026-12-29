@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:"
+    />
+    <title>How long winners last</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>How long winners last</h1>
+        <span id="msg" role="status"></span>
+        <button class="btn" id="mine">Use my export</button>
+        <input
+          type="file"
+          id="file"
+          accept=".xlsx,.csv,.tsv,.txt"
+          tabindex="-1"
+          aria-label="Export by ad and by day"
+        />
+      </header>
+      <section id="nugget" aria-live="polite">
+        <p id="big"></p>
+        <p id="why"></p>
+      </section>
+      <label id="rule"
+        >A winner has made 10 sales at
+        <span id="aim"
+          ><span id="sign"></span><input id="t" type="number" min="0" step="any" inputmode="decimal"
+        /></span>
+        or less.</label
+      >
+      <section id="plot">
+        <svg id="svg" role="img"></svg>
+        <div id="tip" hidden></div>
+      </section>
+      <p id="key">
+        <span>One line per winner, from the day it became one.</span>
+        <span class="run">Still running</span>
+        <span class="over">Finished</span>
+        <span id="older"></span>
+      </p>
+      <footer>
+        <p>
+          In Ads Manager, open the Ads tab, break it down by day and export ad name, amount spent and
+          purchases, over 6 months or more. End the dates 3 days ago. The file stays on your computer.
+        </p>
+        <details>
+          <summary>How it is calculated</summary>
+          <p>
+            A winner is finished on the first day when its spend over a week falls under a third of its best
+            week, in money and as a share of the account, or when two weeks cost 1.4 times your target or more
+            and bad luck cannot explain it. The share is there so that the end of a sale period does not end
+            every ad at once. Copies with the same name count as one ad.
+          </p>
+          <p>
+            Winners still running are the trap. Leave them out and the answer is too short, because the best
+            ads are the ones you leave out. Here they count for the days they have lasted so far (a
+            Kaplan-Meier curve, as in medical trials). The range around the middle holds the true figure about
+            9 times in 10. Ads already running in the first week of the file are not in the chart: their age
+            is unknown.
+          </p>
+        </details>
+      </footer>
+    </main>
+    <script id="core">
+      /*CORE*/
+    </script>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>
